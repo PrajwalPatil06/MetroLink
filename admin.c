@@ -3,8 +3,8 @@
 #include <string.h>
 #include <time.h>
 #include <unistd.h>  
-#include "B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.h"
-#include "B24CH1008_B24ME1009_B24BB1012_B24EE1055_rates.h"
+#include "database.h"
+#include "rates.h"
 #define MAX_ATTEMPTS 3
 #define LOCKOUT_DURATION 120  
 #define PASSWORD "admin123"
@@ -180,7 +180,7 @@ int main() {
             codecollect = calloc(1, sizeof(int));
             usercollect = calloc(1, sizeof(user*));
 
-            FILE* countFile = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_usercounter.txt", "r");
+            FILE* countFile = fopen("usercounter.txt", "r");
             if (countFile != NULL) {
                 fscanf(countFile, "%d", &usercount);
                 fclose(countFile);
@@ -189,7 +189,7 @@ int main() {
             codecollect = realloc(codecollect, (usercount + 1) * sizeof(int));
             usercollect = realloc(usercollect, (usercount + 1) * sizeof(user*));
 
-            FILE* userFile = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_users.txt", "r");
+            FILE* userFile = fopen("users.txt", "r");
             if (userFile != NULL) {
                 for (int i = 1; i <= usercount; i++) {
                     user* loaded = malloc(sizeof(user));
@@ -216,7 +216,7 @@ int main() {
                         printf("\nAccess granted\n");
                         useraddress->entry=0;
                         //upload data
-                        FILE* userFile = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_users.txt", "w");
+                        FILE* userFile = fopen("users.txt", "w");
                         for (int i = 1; i <= usercount; i++) {
                             fprintf(userFile, "%d\n%s\n%s\n%d\n%d\n%d\n",
                                 usercollect[i]->usercode,
@@ -244,7 +244,7 @@ int main() {
             codecollect = calloc(1, sizeof(int));
             usercollect = calloc(1, sizeof(user*));
 
-            FILE* countFile = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_usercounter.txt", "r");
+            FILE* countFile = fopen("usercounter.txt", "r");
             if (countFile != NULL) {
                 fscanf(countFile, "%d", &usercount);
                 fclose(countFile);
@@ -253,7 +253,7 @@ int main() {
             codecollect = realloc(codecollect, (usercount + 1) * sizeof(int));
             usercollect = realloc(usercollect, (usercount + 1) * sizeof(user*));
 
-            FILE* userFile = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_users.txt", "r");
+            FILE* userFile = fopen("users.txt", "r");
             if (userFile != NULL) {
                 for (int i = 1; i <= usercount; i++) {
                     user* loaded = malloc(sizeof(user));
@@ -279,7 +279,7 @@ int main() {
                     if(useraddress->exit==stnid){
                         printf("\nAccess granted\n");
                         useraddress->exit=0;
-                        FILE* userFile = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_users.txt", "w");
+                        FILE* userFile = fopen("users.txt", "w");
                         for (int i = 1; i <= usercount; i++) {
                             fprintf(userFile, "%d\n%s\n%s\n%d\n%d\n%d\n",
                                 usercollect[i]->usercode,

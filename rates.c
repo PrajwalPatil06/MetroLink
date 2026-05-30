@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "B24CH1008_B24ME1009_B24BB1012_B24EE1055_rates.h"
+#include "rates.h"
 #define MAX_LINE 100
-#define PRICING_FILE "B24CH1008_B24ME1009_B24BB1012_B24EE1055_pricing.txt"
+#define PRICING_FILE "pricing.txt"
 
 //Get price for a given distance
 int get_price_for_distance(float distance) {

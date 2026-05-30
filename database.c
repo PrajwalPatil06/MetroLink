@@ -3,8 +3,8 @@
 #include <string.h>
 #include <ctype.h>
 #include <stdbool.h>
-#include "B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.h"
-#include "B24CH1008_B24ME1009_B24BB1012_B24EE1055_rates.h"
+#include "database.h"
+#include "rates.h"
 typedef struct{
     char station1[4];
     char station2[4];
@@ -27,7 +27,7 @@ int checkIfAlreadyPresent(int s1,int s2){
     snprintf(s1_str,4,"%03d",s1);
     snprintf(s2_str,4,"%03d",s2);
 
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","r");
+    FILE *fptr=fopen("database.txt","r");
     if(!fptr){
         return 0;
     }
@@ -50,8 +50,8 @@ int checkIfAlreadyPresent(int s1,int s2){
 }
 
 void overwritePair(int s1,int s2,float new_dist){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","r");
-    FILE *temp=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","w");
+    FILE *fptr=fopen("database.txt","r");
+    FILE *temp=fopen("temp.txt","w");
     if(!fptr||!temp){
         if(fptr){
             fclose(fptr);
@@ -81,12 +81,12 @@ void overwritePair(int s1,int s2,float new_dist){
 
     fclose(fptr);
     fclose(temp);
-    remove("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt");
-    rename("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt");
+    remove("database.txt");
+    rename("temp.txt","database.txt");
 }
 
 void appendEntry(int s1,int s2,float dist){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","a");
+    FILE *fptr=fopen("database.txt","a");
     if(fptr){
         fprintf(fptr,"%03d %03d %.2f\n%03d %03d %.2f\n",s1,s2,dist,s2,s1,dist);
         fclose(fptr);
@@ -102,12 +102,12 @@ void add(int s1,int s2,float dist){
 }
 
 void deleteentry(int s1,int s2){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","r");
+    FILE *fptr=fopen("database.txt","r");
     if(!fptr){
         return;
     }
 
-    FILE *temp=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","w");
+    FILE *temp=fopen("temp.txt","w");
     if(!temp){
         fclose(fptr);
         return;
@@ -134,12 +134,12 @@ void deleteentry(int s1,int s2){
 
     fclose(fptr);
     fclose(temp);
-    remove("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt");
-    rename("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt");
+    remove("database.txt");
+    rename("temp.txt","database.txt");
 }
 
 void optimizeDatabase(){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","r");
+    FILE *fptr=fopen("database.txt","r");
     if(!fptr){
         return;
     }
@@ -223,19 +223,19 @@ void optimizeDatabase(){
         }
     }
 
-    FILE *temp=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","w");
+    FILE *temp=fopen("temp.txt","w");
     for(int i=0;i<count;i++){
         if(!mark[i]){
             fprintf(temp,"%s %s %.2f\n",connections[i].station1,connections[i].station2,connections[i].distance);
         }
     }
     fclose(temp);
-    remove("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt");
-    rename("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt");
+    remove("database.txt");
+    rename("temp.txt","database.txt");
 }
 
 void printDatabase(){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","r");
+    FILE *fptr=fopen("database.txt","r");
     if(!fptr){
         return;
     }
@@ -249,9 +249,9 @@ void printDatabase(){
 }
 
 double** returnDatabase(){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_database.txt","r");
+    FILE *fptr=fopen("database.txt","r");
     if(!fptr)return NULL;
-    FILE *fptrnew=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt","r");
+    FILE *fptrnew=fopen("specs.txt","r");
     if(!fptrnew)return NULL;
     int lines = 1;
     char ch;
@@ -310,7 +310,7 @@ double** returnDatabase(){
 }
 
 void addStation(char *stationName){
-    FILE *fptr = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt","a+");
+    FILE *fptr = fopen("specs.txt","a+");
     if(!fptr){
         return;
     }
@@ -329,8 +329,8 @@ void addStation(char *stationName){
 }
 
 void changeStationName(int stationID, char *newName){
-    FILE *fptr = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt","r");
-    FILE *temp = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","w");
+    FILE *fptr = fopen("specs.txt","r");
+    FILE *temp = fopen("temp.txt","w");
     if(!fptr || !temp){
         return;
     }
@@ -349,13 +349,13 @@ void changeStationName(int stationID, char *newName){
     }
     fclose(fptr);
     fclose(temp);
-    remove("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt");
-    rename("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt");  
+    remove("specs.txt");
+    rename("temp.txt","specs.txt");  
 }
 
 void deleteStation(int stationID){
-    FILE *fptr = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt","r");
-    FILE *temp = fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt","w");
+    FILE *fptr = fopen("specs.txt","r");
+    FILE *temp = fopen("temp.txt","w");
     if(!fptr || !temp){
         return;
     }
@@ -373,11 +373,11 @@ void deleteStation(int stationID){
 
     fclose(fptr);
     fclose(temp);
-    remove("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt");
-    rename("B24CH1008_B24ME1009_B24BB1012_B24EE1055_temp.txt", "B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt");
+    remove("specs.txt");
+    rename("temp.txt", "specs.txt");
 }
 void printStations(){
-    FILE *fptr=fopen("B24CH1008_B24ME1009_B24BB1012_B24EE1055_specs.txt","r");
+    FILE *fptr=fopen("specs.txt","r");
     if(!fptr){
         return;
     }
